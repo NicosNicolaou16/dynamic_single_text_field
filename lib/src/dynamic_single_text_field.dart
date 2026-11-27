@@ -469,40 +469,46 @@ class _DynamicSingleTextFieldState extends State<DynamicSingleTextField> {
       margin: EdgeInsets.only(
         left: widget.widgetLeftMargin,
       ),
-      child: TextField(
-        key: Key(index.toString()),
-        focusNode: focusNode,
-        controller: textEditingController,
-        textAlign: TextAlign.center,
-        keyboardType: widget.textInputType,
-        cursorColor: widget.cursorColor,
-        readOnly: widget.isReadOnly,
-        autofillHints: widget.autofillHints,
-        obscureText: widget.isObscureText,
-        obscuringCharacter: widget.obscuringCharacter,
-        style: widget.textFieldTextStyle ?? const TextStyle(),
-        decoration: InputDecoration(
-          fillColor: widget.singleTextFillColor,
-          filled: widget.singleTextFillColor != null,
-          border: widget.inputBorder ?? const UnderlineInputBorder(),
-          focusedBorder:
-              widget.focusedInputBorder ?? const UnderlineInputBorder(),
-          disabledBorder:
-              widget.disableInputBorder ?? const UnderlineInputBorder(),
-          enabledBorder:
-              widget.enableInputBorder ?? const UnderlineInputBorder(),
-          hintText: widget.singleHintText,
-          hintStyle: widget.singleHintTextStyle ?? const TextStyle(),
+      child: MergeSemantics(
+        child: Semantics(
+          label:
+              'Character ${index + 1} of ${widget.singleTextModelList.length}',
+          child: TextField(
+            key: Key(index.toString()),
+            focusNode: focusNode,
+            controller: textEditingController,
+            textAlign: TextAlign.center,
+            keyboardType: widget.textInputType,
+            cursorColor: widget.cursorColor,
+            readOnly: widget.isReadOnly,
+            autofillHints: widget.autofillHints,
+            obscureText: widget.isObscureText,
+            obscuringCharacter: widget.obscuringCharacter,
+            style: widget.textFieldTextStyle ?? const TextStyle(),
+            decoration: InputDecoration(
+              fillColor: widget.singleTextFillColor,
+              filled: widget.singleTextFillColor != null,
+              border: widget.inputBorder ?? const UnderlineInputBorder(),
+              focusedBorder:
+                  widget.focusedInputBorder ?? const UnderlineInputBorder(),
+              disabledBorder:
+                  widget.disableInputBorder ?? const UnderlineInputBorder(),
+              enabledBorder:
+                  widget.enableInputBorder ?? const UnderlineInputBorder(),
+              hintText: widget.singleHintText,
+              hintStyle: widget.singleHintTextStyle ?? const TextStyle(),
+            ),
+            onChanged: (String value) {
+              _onSingleTextChanged(value, index);
+            },
+            onSubmitted: (String value) {
+              if (widget.onSubmitSingleText != null) {
+                String singleTextAsString = _getSingleTextAsString;
+                widget.onSubmitSingleText!(singleTextAsString);
+              }
+            },
+          ),
         ),
-        onChanged: (String value) {
-          _onSingleTextChanged(value, index);
-        },
-        onSubmitted: (String value) {
-          if (widget.onSubmitSingleText != null) {
-            String singleTextAsString = _getSingleTextAsString;
-            widget.onSubmitSingleText!(singleTextAsString);
-          }
-        },
       ),
     );
   }
