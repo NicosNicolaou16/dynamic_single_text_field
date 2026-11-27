@@ -19,6 +19,9 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # ^1.0.0 allows every material_ui 1.x version (not a pin to 1.0.0).
+  # Kept low on purpose to support Flutter 3.44: material_ui 1.4.0+ needs Flutter 3.47.
+  # Pub picks the newest material_ui each app's Flutter supports.
   material_ui: ^1.0.0
 dev_dependencies:
   flutter_test:
