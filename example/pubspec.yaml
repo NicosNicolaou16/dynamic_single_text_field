@@ -39,6 +39,7 @@ dependencies:
   dynamic_single_text_field:
     path: ../
 
+  material_ui: ^1.11.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
