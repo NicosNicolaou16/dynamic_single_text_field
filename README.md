@@ -14,8 +14,8 @@ Inspired by OTP/passcode input designs (But without the OTP/passcode functionali
 
 ## 🚀 Getting started
 
-Minimum Flutter SDK: 3.10.0 <br />
-Minimum Dart SDK: 3.0.0 <br />
+Minimum Flutter SDK: 3.44.0 <br />
+Minimum Dart SDK: 3.12.0 <br />
 
 Tested with: <br />
 Flutter SDK version: 3.50.1 <br />
