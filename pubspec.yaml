@@ -6,7 +6,7 @@ topics:
   - text
   - field
   - text-field
-version: 1.0.7
+version: 1.1.0
 homepage: https://github.com/NicosNicolaou16/dynamic_single_text_field
 repository: https://github.com/NicosNicolaou16/dynamic_single_text_field
 issue_tracker: https://github.com/NicosNicolaou16/dynamic_single_text_field/issues
