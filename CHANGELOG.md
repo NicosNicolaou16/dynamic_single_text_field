@@ -1,4 +1,4 @@
-## 1.0.7
+## 1.1.0
 
 Important:
 - The package now uses `package:material_ui` instead of the deprecated
