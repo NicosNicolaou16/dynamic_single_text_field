@@ -6,18 +6,23 @@ topics:
   - text
   - field
   - text-field
-version: 1.0.6
+version: 1.1.0
 homepage: https://github.com/NicosNicolaou16/dynamic_single_text_field
 repository: https://github.com/NicosNicolaou16/dynamic_single_text_field
 issue_tracker: https://github.com/NicosNicolaou16/dynamic_single_text_field/issues
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
-  flutter: ">=3.10.0"
+  sdk: '>=3.12.0 <4.0.0'
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
+
+  # ^1.0.0 allows every material_ui 1.x version (not a pin to 1.0.0).
+  # Kept low on purpose to support Flutter 3.44: material_ui 1.4.0+ needs Flutter 3.47.
+  # Pub picks the newest material_ui each app's Flutter supports.
+  material_ui: ^1.0.0
 
 dev_dependencies:
   flutter_test:

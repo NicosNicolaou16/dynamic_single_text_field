@@ -1,3 +1,23 @@
+## 1.1.0
+
+Important:
+- The package now uses `package:material_ui` instead of the deprecated
+  `package:flutter/material.dart`, and needs Flutter 3.44.0 or newer.
+- The package depends on `material_ui: ^1.0.0`, which means any 1.x version
+  from 1.0.0 upward. This keeps the package available on Flutter 3.44 and newer:
+  `material_ui` 1.0.0 – 1.2.0 support Flutter 3.44, while 1.4.0 and newer need
+  Flutter 3.47. Pub picks the newest `material_ui` your Flutter version supports,
+  so apps on Flutter 3.47+ still get the latest `material_ui` automatically.
+- If your app still imports `package:flutter/material.dart`, migrate your imports
+  before passing borders (`inputBorder`, `enableInputBorder`, `disableInputBorder`,
+  `focusedInputBorder`): run `dart fix --apply --code=migrate_design_widgets`.
+
+What's new:
+- Each box is announced to screen readers as "Character N of M".
+- Added widget tests for the package and the example project.
+- Added a GitHub Actions workflow that runs analysis and tests.
+- Updated the example project to Flutter SDK 3.50.1, AGP 9.5.3 and Gradle 9.9.2.
+
 ## 1.0.6
 
 What's new:

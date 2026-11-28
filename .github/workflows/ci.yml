@@ -1,0 +1,30 @@
+# Runs analysis and tests automatically on GitHub.
+name: CI
+
+on:
+  push:
+    branches: [main]   # every push to main
+  pull_request:        # every pull request
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Download the repository.
+      - uses: actions/checkout@v4
+      # Install the latest stable Flutter (cached to make later runs faster).
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          cache: true
+      # Package: install dependencies, check the code, run the tests.
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      # Check the package would publish to pub.dev without errors.
+      - run: dart pub publish --dry-run
+      # Example app: install dependencies and run its tests.
+      - run: flutter pub get
+        working-directory: example
+      - run: flutter test
+        working-directory: example

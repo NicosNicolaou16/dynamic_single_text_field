@@ -14,12 +14,25 @@ Inspired by OTP/passcode input designs (But without the OTP/passcode functionali
 
 ## 🚀 Getting started
 
-Minimum Flutter SDK: 3.10.0 <br />
-Minimum Dart SDK: 3.0.0 <br />
+Minimum Flutter SDK: 3.44.0 <br />
+Minimum Dart SDK: 3.12.0 <br />
 
 Tested with: <br />
-Flutter SDK version: 3.47.7 <br />
-Dart Version: 3.13.5 <br /> <br />
+Flutter SDK version: 3.50.1 <br />
+Dart Version: 3.14.0 <br /> <br />
+
+### About `material_ui`
+
+Since 1.1.0 this package uses [`material_ui`](https://pub.dev/packages/material_ui),
+the standalone Material library that replaces the deprecated `package:flutter/material.dart`.
+
+- The package depends on `material_ui: ^1.0.0`. This is not a pin to 1.0.0:
+  it allows every 1.x version, so you are never stuck on an old `material_ui`.
+- The range starts at 1.0.0 to keep supporting Flutter 3.44, because
+  `material_ui` 1.4.0 and newer need Flutter 3.47.
+- On a newer Flutter there is nothing to do: pub picks the newest `material_ui`
+  that your Flutter version supports.
+- On Flutter older than 3.44, pub keeps you on version 1.0.6 automatically.
 
 ## 💡 Usage
 
