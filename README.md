@@ -23,7 +23,7 @@ Dart Version: 3.14.0 <br /> <br />
 
 ### About `material_ui`
 
-Since 1.0.7 this package uses [`material_ui`](https://pub.dev/packages/material_ui),
+Since 1.1.0 this package uses [`material_ui`](https://pub.dev/packages/material_ui),
 the standalone Material library that replaces the deprecated `package:flutter/material.dart`.
 
 - The package depends on `material_ui: ^1.0.0`. This is not a pin to 1.0.0:
